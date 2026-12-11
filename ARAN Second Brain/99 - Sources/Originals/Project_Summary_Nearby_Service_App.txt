@@ -1,0 +1,238 @@
+PROJECT SUMMARY: NEARBY ON-DEMAND SERVICE CONNECTING APP
+Working names: FixMate / HelpNow / NearFix / QuickFix / ServiceGo
+
+1. PROJECT OVERVIEW
+The project is a Flutter mobile application that helps people find and connect with nearby service providers when they need help. It follows an on-demand connection model similar in concept to ride-hailing apps: instead of finding a driver, the user finds a suitable service provider, such as a mechanic or plumber.
+
+Core idea:
+Problem + Location + Service Type -> Nearby Available Providers -> Service Request -> Provider Accepts -> Customer and Provider Connect.
+
+The goal is to make finding help quick and convenient, especially when the user needs a service urgently.
+
+2. PROBLEM THE APP SOLVES
+People may struggle to find a suitable, nearby, available, and trustworthy service provider when something breaks or an urgent problem occurs. The app brings service categories, provider details, availability, location-based discovery, and service requests into one place.
+
+3. TARGET USERS
+A. Customers:
+People who need a service at home, on the road, or at another location.
+
+B. Service Providers:
+Workers or businesses who offer services, such as mechanics, plumbers, electricians, AC technicians, locksmiths, cleaners, carpenters, and phone technicians.
+
+4. MAIN SERVICE CATEGORIES
+- Mechanic / vehicle repair
+- Plumbing
+- Electrical work
+- Air-conditioning repair
+- Locksmith services
+- Cleaning
+- Carpentry
+- Phone repair
+- Other service categories may be added later.
+
+5. CUSTOMER FEATURES
+- Register, log in, and log out.
+- View the home screen and available service categories.
+- Select a service category.
+- Choose or describe the specific problem.
+- Share or set the location where help is needed.
+- Find nearby providers who offer the selected service.
+- View provider profiles, distance, rating, and availability.
+- Review provider details before choosing one.
+- Send a service request.
+- See the request status, such as pending, accepted, or rejected.
+- Connect with the provider after acceptance.
+- Call or chat with the provider, depending on implemented features.
+- Track service progress and completion status.
+- View past service requests.
+- Rate and review the provider after the service is completed.
+
+6. SERVICE PROVIDER FEATURES
+- Register and create a provider profile.
+- Add contact details and service information.
+- Select the categories and services offered.
+- Set a working area or service location.
+- Change availability status, such as Available or Offline.
+- Receive incoming service requests.
+- View the customer's problem description and relevant location information.
+- Accept or reject requests.
+- Contact the customer after accepting.
+- Update the job status, such as accepted, on the way, in progress, and completed, if included in the implementation.
+- View completed jobs and request history.
+- Receive customer ratings and reviews.
+
+7. PROBLEM-SPECIFIC REQUESTS
+The customer should be able to provide more detail than just selecting a category. Example mechanic problems:
+- Vehicle will not start
+- Flat tyre
+- Battery problem
+- Engine problem
+- Accident or roadside issue
+- Other
+
+Example plumbing problems:
+- Pipe leakage
+- No water
+- Tap problem
+- Toilet blockage
+- Water tank problem
+- Other
+
+The exact problem choices depend on the selected service category. Customers may also provide a short description and, if implemented, attach a photo.
+
+8. LOCATION-BASED DISCOVERY
+- Obtain the customer's current location with permission or allow the customer to enter a location.
+- Find providers who offer the requested service.
+- Display relevant provider information, including distance and availability.
+- Sort or rank results using factors such as distance, availability, rating, and response time.
+- Show provider/customer locations on a map if map functionality is implemented.
+
+Location permission and accurate location data are required for reliable nearby-provider matching. The app should handle denied permissions and allow manual location selection where possible.
+
+9. SERVICE REQUEST AND CONNECTION FLOW
+1. Customer opens the app and signs in.
+2. Customer selects a service category.
+3. Customer selects or describes the problem.
+4. Customer sets or shares the location.
+5. App displays relevant nearby providers.
+6. Customer selects a provider and sends a request.
+7. Provider receives the request and accepts or rejects it.
+8. If accepted, the customer sees confirmation and can contact the provider.
+9. Provider performs the service and updates the status.
+10. The request is marked complete.
+11. Customer can leave a rating and review.
+
+A request should have clear statuses, for example: Pending, Accepted, Rejected, In Progress, Completed, and Cancelled. The final status list should match the implemented workflow.
+
+10. EMERGENCY / “NEED HELP NOW” FEATURE
+An optional high-priority feature is a “Need Help Now” or emergency button. The customer selects the service and problem, confirms the location, and sends an urgent request to suitable available providers nearby. The request should clearly indicate that it is urgent.
+
+This feature should be treated as a service-priority mechanism, not as a replacement for official emergency services. Its exact behaviour and provider-notification rules need to be defined during development.
+
+11. MAIN SCREENS
+Suggested customer screens:
+- Splash screen
+- Login and registration
+- Customer home screen
+- Service category selection
+- Problem selection / problem description
+- Location selection
+- Nearby provider list or map
+- Provider profile/details
+- Request confirmation and status
+- Active service / connection screen
+- Call or chat screen, if implemented
+- Service history
+- Rating and review screen
+- Customer profile and settings
+
+Suggested provider screens:
+- Provider login and registration
+- Provider profile setup
+- Service/category selection
+- Availability toggle
+- Incoming requests
+- Request details
+- Accepted job / job status
+- Customer contact screen
+- Job history
+- Ratings and reviews
+- Provider profile and settings
+
+12. PROPOSED TECHNOLOGY
+- Front end: Flutter and Dart.
+- Authentication: Firebase Authentication.
+- Database: Cloud Firestore.
+- Location: device location services and a mapping solution such as Google Maps, subject to API keys, permissions, and configuration.
+- Notifications: Firebase Cloud Messaging, if push notifications are included.
+- Image storage: Firebase Storage, if profile or problem photos are included.
+- Calling: direct phone call integration or an appropriate calling solution.
+- Chat: Firestore-backed messaging or another suitable real-time messaging implementation.
+
+These are proposed technologies, not requirements already implemented. The final stack may be adjusted by the development team.
+
+13. SUGGESTED DATABASE COLLECTIONS
+- Users: account details and role (customer or provider).
+- ServiceProviders: provider profile, services, location, availability, and rating information.
+- Services: service categories and problem types.
+- ServiceRequests: customer, provider, selected service, problem description, location, timestamps, and status.
+- Reviews: rating, feedback, reviewer, provider, and related request.
+- Messages: conversation and message details, if chat is implemented.
+
+The team should define the data fields, access rules, indexes, validation, and relationships before building the full system. Sensitive information and location data should only be accessible to authorized users when needed.
+
+14. MATCHING AND SORTING
+Nearby providers may be filtered by:
+- Correct service category
+- Availability
+- Distance or service area
+- Relevant problem type
+- Rating and review information
+- Response time, if reliable data is available
+
+A later version could use a matching score to rank providers. This should be based on defined rules and trustworthy data rather than an unexplained “AI” claim.
+
+15. OPTIONAL ADVANCED FEATURES
+These are future enhancements and should not all be required for the first version:
+- Real-time chat
+- Push notifications for new requests and status changes
+- Live provider tracking on a map
+- Price estimates or provider quotations
+- Online payments and receipts
+- Saved addresses
+- Favourite providers
+- Photo attachments describing the problem
+- Multi-language support
+- Provider verification
+- Cancellation and dispute handling
+- Analytics and an admin dashboard
+- More advanced provider matching
+
+16. MVP / FIRST VERSION
+To keep the project manageable, the first version should focus on:
+- Customer and provider accounts
+- Provider profiles and service categories
+- Problem selection or description
+- Location input and nearby provider discovery
+- Provider details, including availability
+- Service request creation
+- Provider accept/reject workflow
+- Request status updates
+- Basic customer-provider contact
+- Completion and rating/review
+
+Features such as payments, live tracking, sophisticated AI matching, and a full admin dashboard can be postponed until the core workflow works reliably.
+
+17. DEVELOPMENT PHASES
+Phase 1: Plan requirements, roles, user flows, screens, and database fields.
+Phase 2: Build Flutter UI and navigation.
+Phase 3: Add authentication and user roles.
+Phase 4: Store provider profiles, services, and requests in Firestore.
+Phase 5: Implement location permission and nearby-provider discovery.
+Phase 6: Implement request creation and accept/reject workflow.
+Phase 7: Add request status updates and customer-provider contact.
+Phase 8: Add ratings and reviews.
+Phase 9: Test the full customer and provider journeys, permissions, errors, and security.
+Phase 10: Add optional enhancements after the MVP is stable.
+
+18. IMPORTANT SECURITY AND RELIABILITY CONSIDERATIONS
+- Request location permission only when needed and explain why it is required.
+- Do not expose a customer's precise location to unrelated providers.
+- Restrict database access using Firebase Security Rules.
+- Validate request data and prevent unauthorized users from changing other users' requests.
+- Protect account and contact information.
+- Handle no providers found, denied location permission, network failure, duplicate requests, cancellations, and providers becoming unavailable.
+- Make request statuses consistent and prevent conflicting acceptances where possible.
+- Do not promise a provider's arrival time unless it can be estimated reliably.
+- Clearly distinguish the app's urgent service feature from official emergency services.
+
+19. PROJECT USP
+The central value is quick, location-based connection to a suitable available service provider. The app combines service selection, problem details, nearby discovery, availability, request handling, and direct customer-provider connection in one flow.
+
+Suggested project description:
+“Our Flutter application helps customers find and connect with nearby available service providers based on their service requirement, location, and provider availability. Customers can describe a problem, send a service request, connect with a provider who accepts it, and provide feedback after completion.”
+
+20. SCOPE CLARIFICATION
+The features listed as core/MVP are proposed for the initial build. Emergency priority, chat, live tracking, payments, AI-based ranking, provider verification, and administration tools are optional or future features unless the team formally includes them in the project scope. The final project scope should be agreed by the team and supervisor before implementation.
+
+END OF PROJECT SUMMARY

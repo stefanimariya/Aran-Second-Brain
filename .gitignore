@@ -1,0 +1,42 @@
+# Obsidian personal workspace
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Obsidian plugins and caches
+.obsidian/plugins/
+.obsidian/cache/
+.obsidian/graph.json
+
+# Deleted files
+.trash/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE settings
+.vscode/
+.idea/
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+
+# Temporary files and logs
+*.tmp
+*.log
+*.bak
+~$*
+
+# Local archives
+*.zip
+*.rar
+*.7z
